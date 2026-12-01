@@ -6,6 +6,20 @@ defaultContentLanguage = "ru"
 # theme = "papermod"  # Закомментировано: проект использует собственные layouts
 disableKinds = ["taxonomy", "term"]
 
+[menu]
+  [[menu.main]]
+    name = "Курсы"
+    url = "/ru/courses/"
+    weight = 1
+  [[menu.main]]
+    name = "Публикации"
+    url = "/ru/publications/"
+    weight = 2
+  [[menu.main]]
+    name = "Тарифы"
+    url = "/ru/pricing/"
+    weight = 3
+
 paginate = 10
 
 enableRobotsTXT = true
