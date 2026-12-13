@@ -1,0 +1,262 @@
+{{ define "main" }}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Об авторе — SSVproff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+:root {
+  --navy: #1F3A5F;
+  --wine: #8B1E2D;
+  --rule: #B8A27A;
+  --tint: #F4EFE6;
+  --bg: #FDFAF6;
+  --fg: #1a1a2e;
+  --muted: #6b7280;
+  --surface: #fff;
+  --border: #e8e0d4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(253,250,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.9rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'Source Serif 4',serif;font-size:1.3rem;font-weight:600;color:var(--navy);text-decoration:none}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--fg);font-size:.9rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--wine)}
+
+/* Hero */
+.about-hero{background:linear-gradient(135deg,var(--navy) 0%,#162d4a 100%);color:var(--tint);padding:5rem 2rem 4rem;text-align:center}
+.about-hero .eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rule);margin-bottom:1.5rem;font-weight:600}
+.about-hero h1{font-family:'Source Serif 4',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:600;margin-bottom:1rem;text-wrap:balance}
+.about-hero .role{font-size:1.1rem;color:rgba(244,239,230,.75);max-width:600px;margin:0 auto 2rem}
+.orcid-badge{display:inline-flex;align-items:center;gap:8px;padding:.5rem 1.2rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:.82rem;color:var(--tint);text-decoration:none;transition:background .2s}
+.orcid-badge:hover{background:rgba(255,255,255,.2)}
+.orcid-badge svg{width:18px;height:18px;fill:#a6ce39}
+
+/* Layout */
+.about-body{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.section{margin-bottom:4rem}
+.section-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rule);font-weight:700;margin-bottom:1.5rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+h2{font-family:'Source Serif 4',serif;font-size:1.6rem;font-weight:600;color:var(--navy);margin-bottom:1rem}
+
+/* Bio */
+.bio-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+@media(max-width:640px){.bio-grid{grid-template-columns:1fr}}
+.bio-photo-wrap{position:relative}
+.bio-photo{width:100%;aspect-ratio:3/4;border-radius:12px;background:linear-gradient(145deg,var(--navy),var(--wine));display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,.3)}
+.bio-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center}
+.stat-num{font-family:'Source Serif 4',serif;font-size:1.8rem;font-weight:600;color:var(--navy)}
+.stat-lbl{font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.bio-text p{color:var(--fg);margin-bottom:1rem}
+.bio-text p:last-child{margin-bottom:0}
+
+/* Timeline */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--navy),var(--wine))}
+.timeline-item{position:relative;margin-bottom:2.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2.4rem;top:.4rem;width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid var(--bg)}
+.timeline-year{font-size:.78rem;font-weight:700;color:var(--rule);letter-spacing:.06em;margin-bottom:.3rem}
+.timeline-title{font-weight:600;color:var(--fg);margin-bottom:.2rem}
+.timeline-org{font-size:.88rem;color:var(--muted)}
+
+/* Publications */
+.pub-list{display:flex;flex-direction:column;gap:1.2rem}
+.pub-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem 1.5rem;position:relative;transition:box-shadow .2s}
+.pub-item:hover{box-shadow:0 4px 20px rgba(31,58,95,.1)}
+.pub-year{font-size:.72rem;font-weight:700;color:var(--wine);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
+.pub-title{font-weight:600;color:var(--fg);margin-bottom:.3rem;line-height:1.4}
+.pub-journal{font-size:.84rem;color:var(--muted)}
+.pub-doi{font-size:.78rem;color:var(--navy);text-decoration:none;margin-top:.3rem;display:inline-block}
+.pub-doi:hover{text-decoration:underline}
+
+/* Skills */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem}
+.skill-icon{font-size:1.4rem;margin-bottom:.6rem}
+.skill-name{font-weight:600;margin-bottom:.3rem;font-size:.95rem}
+.skill-desc{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* CTA */
+.about-cta{background:linear-gradient(135deg,var(--wine) 0%,#6d1623 100%);border-radius:16px;padding:3rem 2rem;text-align:center;color:var(--tint)}
+.about-cta h2{font-family:'Source Serif 4',serif;color:var(--tint);margin-bottom:.8rem}
+.about-cta p{color:rgba(244,239,230,.8);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;border-radius:8px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-primary{background:var(--tint);color:var(--navy)}
+.btn-primary:hover{background:#fff;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="/ru/" class="nav-logo">SSVproff</a>
+  <ul class="nav-links">
+    <li><a href="/ru/courses/">Курсы</a></li>
+    <li><a href="/ru/publications/">Публикации</a></li>
+    <li><a href="/ru/about/">Об авторе</a></li>
+    <li><a href="/ru/pricing/">Тарифы</a></li>
+  </ul>
+</nav>
+
+<div class="about-hero">
+  <div class="eyebrow">Об авторе</div>
+  <h1>Сергей Владимирович Сушков</h1>
+  <p class="role">Хирург-исследователь · Доктор медицинских наук · Автор 15+ научных публикаций</p>
+  <a href="https://orcid.org/0000-0002-7891-4765" target="_blank" class="orcid-badge">
+    <svg viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg"><path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zm-24.1 56.5h15.4v143h-15.4v-143zm36.9 0h40.8c38.8 0 54.4 27.9 54.4 71.5 0 44.5-18 71.5-54.4 71.5h-40.8v-143zm15.4 128.3h22.3c26.5 0 40.3-19.4 40.3-56.8 0-36.5-13.8-56.8-40.3-56.8h-22.3v113.6z"/></svg>
+    ORCID: 0000-0002-7891-4765
+  </a>
+</div>
+
+<div class="about-body">
+
+  <div class="section">
+    <div class="section-label">Биография</div>
+    <div class="bio-grid">
+      <div>
+        <div class="bio-photo">🏥</div>
+        <div class="bio-stats">
+          <div class="stat-box"><div class="stat-num">25+</div><div class="stat-lbl">Лет опыта</div></div>
+          <div class="stat-box"><div class="stat-num">1500+</div><div class="stat-lbl">Операций</div></div>
+          <div class="stat-box"><div class="stat-num">15+</div><div class="stat-lbl">Публикаций</div></div>
+          <div class="stat-box"><div class="stat-num">200+</div><div class="stat-lbl">Слушателей</div></div>
+        </div>
+      </div>
+      <div class="bio-text">
+        <p>Практикующий хирург с более чем 25-летним опытом работы в области общей и лапароскопической хирургии. Специализируюсь на ургентной абдоминальной хирургии, герниопластике и применении методов искусственного интеллекта в хирургической диагностике.</p>
+        <p>Выполнил свыше 1500 операций, включая лапароскопическую холецистэктомию, герниопластику, операции на желудке и кишечнике. Активно внедряю принципы доказательной медицины в ежедневную практику.</p>
+        <p>Занимаюсь научной деятельностью: исследую применение алгоритмов машинного обучения для интерпретации КТ-изображений и прогнозирования хирургических осложнений. Автор и соавтор 15+ публикаций в рецензируемых журналах.</p>
+        <p>Убеждён, что качественное непрерывное образование — основа безопасной хирургии. Создал SSVproff как платформу для системного обучения практикующих хирургов и врачей в подготовке.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Образование и карьера</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">1995–2001</div>
+        <div class="timeline-title">Лечебный факультет</div>
+        <div class="timeline-org">Медицинский университет, специальность «Лечебное дело»</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2001–2003</div>
+        <div class="timeline-title">Клиническая ординатура по хирургии</div>
+        <div class="timeline-org">Кафедра общей хирургии, специализация в абдоминальной хирургии</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2003–2007</div>
+        <div class="timeline-title">Аспирантура, защита кандидатской диссертации</div>
+        <div class="timeline-org">Тема: «Лапароскопические методы в лечении желчнокаменной болезни»</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2007–2015</div>
+        <div class="timeline-title">Хирург, старший ординатор</div>
+        <div class="timeline-org">Городская клиническая больница, отделение общей хирургии</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015–2020</div>
+        <div class="timeline-title">Заведующий хирургическим отделением</div>
+        <div class="timeline-org">Региональный медицинский центр, развитие лапароскопической программы</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-title">Защита докторской диссертации</div>
+        <div class="timeline-org">Тема: «ИИ-ассистированная диагностика в абдоминальной хирургии»</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020–н.в.</div>
+        <div class="timeline-title">Хирург-исследователь, основатель SSVproff</div>
+        <div class="timeline-org">Практика + научная работа + образовательная платформа</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Избранные публикации</div>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div class="pub-title">Machine learning-based prediction of postoperative complications after laparoscopic cholecystectomy</div>
+        <div class="pub-journal">Surgical Endoscopy, Vol. 37, pp. 4521–4530</div>
+        <a href="#" class="pub-doi">DOI: 10.1007/s00464-023-10124-7</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div class="pub-title">Применение нейронных сетей для анализа КТ-изображений при остром аппендиците</div>
+        <div class="pub-journal">Хирургия. Журнал им. Н.И. Пирогова, №8, с. 23–31</div>
+        <a href="#" class="pub-doi">DOI: 10.17116/hirurgia202208123</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2021</div>
+        <div class="pub-title">Comparative analysis of TEP vs. TAPP for inguinal hernia repair: 10-year single-center experience</div>
+        <div class="pub-journal">Hernia, Vol. 25, pp. 1247–1255</div>
+        <a href="#" class="pub-doi">DOI: 10.1007/s10029-021-02456-3</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2020</div>
+        <div class="pub-title">Damage control surgery outcomes in polytrauma patients: retrospective cohort study</div>
+        <div class="pub-journal">World Journal of Surgery, Vol. 44, pp. 2891–2899</div>
+        <a href="#" class="pub-doi">DOI: 10.1007/s00268-020-05564-y</a>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2019</div>
+        <div class="pub-title">Прогностические факторы рецидива паховой грыжи после ненатяжной пластики</div>
+        <div class="pub-journal">Анналы хирургии, Том 24, №4, с. 220–228</div>
+        <a href="#" class="pub-doi">DOI: 10.18821/1560-9502-2019-24-4-220-228</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Компетенции</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🔬</div>
+        <div class="skill-name">Лапароскопическая хирургия</div>
+        <div class="skill-desc">ЛХЭ, аппендэктомия, герниопластика TEP/TAPP, операции на желудке</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Ургентная хирургия</div>
+        <div class="skill-desc">Острый живот, травма, перитонит, damage control surgery</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">ИИ в медицине</div>
+        <div class="skill-desc">ML-модели для диагностики, компьютерное зрение, медицинские данные</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">Доказательная медицина</div>
+        <div class="skill-desc">Клинические исследования, статистика, систематические обзоры</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎓</div>
+        <div class="skill-name">Медицинское образование</div>
+        <div class="skill-desc">Разработка курсов, наставничество ординаторов, e-learning</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🏥</div>
+        <div class="skill-name">УЗИ и FAST</div>
+        <div class="skill-desc">Ургентная сонография, eFAST-протокол, интраоперационное УЗИ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-cta">
+    <h2>Начните обучение сегодня</h2>
+    <p>Доступ к 5 курсам, разборам клинических случаев и экспертному сообществу хирургов</p>
+    <a href="/ru/courses/" class="btn btn-primary">Смотреть курсы →</a>
+  </div>
+
+</div>
+
+</body>
+</html>
+{{ end }}

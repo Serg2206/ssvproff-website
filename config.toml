@@ -19,6 +19,10 @@ disableKinds = ["taxonomy", "term"]
     name = "Тарифы"
     url = "/ru/pricing/"
     weight = 3
+  [[menu.main]]
+    name = "Об авторе"
+    url = "/ru/about/"
+    weight = 4
 
 paginate = 10
 
