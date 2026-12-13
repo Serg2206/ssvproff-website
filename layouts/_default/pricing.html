@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="{{ .Language.Lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тарифы | {{ .Site.Title }}</title>
+  {{ partial "head.html" . }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:#1F3A5F; --wine:#8B1E2D; --gray:#6B6B6B;
+      --rule:#B8A27A; --tint:#F4EFE6; --light:#EEF2F7; --ink:#1A1A1A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'IBM Plex Sans', sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topnav {
+      background: var(--navy); padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .topnav .brand { color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .topnav .brand img { height: 32px; filter: brightness(10); }
+    .topnav nav { display: flex; gap: 24px; }
+    .topnav nav a { color: rgba(255,255,255,.85); font-size: .9rem; }
+    .topnav nav a:hover { color: #fff; text-decoration: none; }
+    .topnav .btn-nav { background: var(--wine); color: #fff !important; padding: 7px 18px; border-radius: 6px; font-weight: 600; }
+
+    .page-hero { background: var(--light); padding: 60px 24px 48px; text-align: center; border-bottom: 3px solid var(--rule); }
+    .page-hero h1 {
+      font-family: 'Source Serif 4', serif; font-size: 2.2rem;
+      color: var(--navy); margin-bottom: 12px;
+    }
+    .page-hero p { color: var(--gray); max-width: 480px; margin: 0 auto; }
+
+    .trial-banner {
+      background: var(--navy); color: #fff; text-align: center;
+      padding: 16px; font-size: .9rem;
+    }
+    .trial-banner strong { color: var(--rule); }
+
+    .pricing-section { padding: 64px 24px; max-width: 1000px; margin: 0 auto; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px; align-items: start;
+    }
+    .plan-card {
+      border: 2px solid #e0e0e0; border-radius: 14px;
+      padding: 32px 28px; position: relative;
+    }
+    .plan-card.featured { border-color: var(--navy); box-shadow: 0 8px 32px rgba(31,58,95,.15); }
+    .plan-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--navy); color: #fff;
+      padding: 3px 16px; border-radius: 20px; font-size: .78rem; font-weight: 700;
+    }
+    .plan-name { font-weight: 700; font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; }
+    .plan-price { font-size: 2.6rem; font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+    .plan-price span { font-size: 1rem; font-weight: 400; color: var(--gray); }
+    .plan-desc { font-size: .88rem; color: var(--gray); margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+    .plan-features { list-style: none; margin-bottom: 28px; }
+    .plan-features li {
+      font-size: .9rem; padding: 7px 0; border-bottom: 1px solid #f5f5f5;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .plan-features li::before { content: "✓"; color: #2e7d32; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .plan-features li.no::before { content: "—"; color: #bbb; font-weight: 400; }
+    .plan-features li.no { color: var(--gray); }
+    .btn-plan {
+      display: block; width: 100%; text-align: center;
+      padding: 13px; border-radius: 8px; font-weight: 700;
+      font-size: 1rem; transition: all .2s;
+    }
+    .btn-plan-primary { background: var(--navy); color: #fff; }
+    .btn-plan-primary:hover { background: #162d4a; text-decoration: none; }
+    .btn-plan-wine { background: var(--wine); color: #fff; }
+    .btn-plan-wine:hover { background: #a02233; text-decoration: none; }
+    .btn-plan-outline { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
+    .btn-plan-outline:hover { background: var(--light); text-decoration: none; }
+    .btn-sub { font-size: .8rem; text-align: center; color: var(--gray); margin-top: 8px; }
+
+    .faq-section { background: var(--tint); padding: 64px 24px; border-top: 3px solid var(--rule); }
+    .faq-inner { max-width: 720px; margin: 0 auto; }
+    .faq-title {
+      font-family: 'Source Serif 4', serif; font-size: 1.7rem;
+      color: var(--navy); text-align: center; margin-bottom: 36px;
+    }
+    .faq-item { margin-bottom: 20px; border-bottom: 1px solid #d8ccbc; padding-bottom: 20px; }
+    .faq-q { font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .faq-a { font-size: .92rem; color: var(--gray); line-height: 1.6; }
+
+    footer { background: #111; color: rgba(255,255,255,.55); padding: 28px 24px; text-align: center; font-size: .85rem; }
+    footer a { color: var(--rule); }
+
+    @media (max-width: 600px) { .topnav nav { display: none; } }
+  </style>
+</head>
+<body>
+<header class="topnav">
+  <div class="brand">
+    <img src="/images/logo.svg" alt="SSVproff"> SSVproff
+  </div>
+  <nav>
+    <a href="{{ "/ru/courses/" | relURL }}">Курсы</a>
+    <a href="{{ "/ru/publications/" | relURL }}">Публикации</a>
+    <a href="{{ "/ru/pricing/" | relURL }}" style="color:#fff; font-weight:600;">Тарифы</a>
+    <a href="{{ "/ru/pricing/" | relURL }}" class="btn-nav">Начать бесплатно</a>
+  </nav>
+</header>
+
+<div class="trial-banner">
+  🎁 <strong>7 дней Pro бесплатно</strong> — без кредитной карты, без обязательств
+</div>
+
+<div class="page-hero">
+  <h1>Простые и честные тарифы</h1>
+  <p>Начните бесплатно. Переходите на Pro только когда убедитесь, что это работает для вас.</p>
+</div>
+
+<section class="pricing-section">
+  <div class="pricing-grid">
+
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">0 <span>₴/мес</span></div>
+      <div class="plan-desc">Идеально для знакомства с платформой и форматом обучения</div>
+      <ul class="plan-features">
+        <li>1 бесплатный полный курс</li>
+        <li>Все публикации автора</li>
+        <li>Поиск по материалам</li>
+        <li>Двуязычный контент (RU/EN)</li>
+        <li class="no">ИИ-ассистент</li>
+        <li class="no">PDF-сертификаты</li>
+        <li class="no">Офлайн-доступ</li>
+        <li class="no">Живые разборы</li>
+      </ul>
+      <a href="{{ "/ru/courses/" | relURL }}" class="btn-plan btn-plan-outline">Начать бесплатно</a>
+    </div>
+
+    <div class="plan-card featured">
+      <div class="plan-badge">Рекомендуем</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">490 <span>₴/мес</span></div>
+      <div class="plan-desc">Полный доступ ко всем курсам, инструментам и живому общению с автором</div>
+      <ul class="plan-features">
+        <li>Все курсы платформы (текущие + новые)</li>
+        <li>ИИ-ассистент по каждому курсу</li>
+        <li>PDF-сертификаты с подписью автора</li>
+        <li>Офлайн-доступ (PDF-конспекты)</li>
+        <li>Живые разборы клинических случаев (1×/мес)</li>
+        <li>Новые курсы без доплаты</li>
+        <li class="no">Корпоративная аналитика</li>
+        <li class="no">Персональный куратор</li>
+      </ul>
+      <a href="mailto:ssvnauka@gmail.com?subject=Pro подписка" class="btn-plan btn-plan-wine">7 дней бесплатно →</a>
+      <div class="btn-sub">Затем 490 ₴/мес · Отменить в любое время</div>
+    </div>
+
+    <div class="plan-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price" style="font-size:1.8rem; margin-bottom:8px;">По запросу</div>
+      <div class="plan-desc">Корпоративное обучение для клиник, кафедр и ординатур — от 5 пользователей</div>
+      <ul class="plan-features">
+        <li>Всё из Pro</li>
+        <li>Неограниченное количество пользователей</li>
+        <li>Аналитика прогресса команды</li>
+        <li>API-интеграция с СМИ / LMS</li>
+        <li>Выездные семинары и мастер-классы</li>
+        <li>Персональный куратор</li>
+        <li>Корпоративный брендинг сертификатов</li>
+        <li>Индивидуальный учебный план</li>
+      </ul>
+      <a href="mailto:ssvnauka@gmail.com?subject=Enterprise обучение" class="btn-plan btn-plan-outline">Обсудить условия →</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="faq-inner">
+    <h2 class="faq-title">Частые вопросы</h2>
+
+    <div class="faq-item">
+      <div class="faq-q">Нужна ли кредитная карта для 7-дневного пробного периода?</div>
+      <div class="faq-a">Нет. Для старта пробного периода достаточно связаться по email. Никаких автоматических списаний без вашего подтверждения.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Какие форматы оплаты доступны?</div>
+      <div class="faq-a">Банковский перевод, карты Visa/Mastercard (через безопасный шлюз). Для Enterprise — выставление счёта для юрлица.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Можно ли отменить подписку?</div>
+      <div class="faq-a">Да, в любой момент без штрафов. После отмены доступ к Pro-материалам сохраняется до конца оплаченного периода.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Курсы засчитываются как медицинское образование (CME/НМО)?</div>
+      <div class="faq-a">Вопрос аккредитации прорабатывается. Уже сейчас выдаются персонализированные сертификаты с подписью автора и ORCID-верификацией, которые подходят для портфолио и самоотчётности.</div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q">Есть ли скидки для студентов-медиков и ординаторов?</div>
+      <div class="faq-a">Да — 30% скидка при предъявлении студенческого билета или документа об ординатуре. Напишите на <a href="mailto:ssvnauka@gmail.com">ssvnauka@gmail.com</a>.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 SSVproff · проф. С. В. Сушков · <a href="mailto:ssvnauka@gmail.com">ssvnauka@gmail.com</a> · <a href="https://orcid.org/0000-0002-6951-9789">ORCID</a></p>
+</footer>
+</body>
+</html>
